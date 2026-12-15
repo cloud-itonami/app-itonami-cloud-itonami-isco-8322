@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-832-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8322",
+  "ontologySha256": "24ce74e6a3987ab5dfdefc7283f5eb105d164933ad9cffdac3bedca62f1a4dfe",
+  "ontologyMetadataSha256": "df71f94d978fdc003da010afe558f36feb90231d68a353e9eafa132e365257f5",
+  "sdkTreeSha256": "a6227b65f9cea90992d47dafee0e532355cae0cf46f2f140c5ced4aa2a303ec3",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "26120d1b2e8399e31420482f73a487881bd2fa71c4b53dd734e6b663dc66b958"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f85cfb12fa56d747a400e1d0979234de531cf895781209a0061278428b49d0e1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "968da6d71e3c430efa49760e1d302655ca333ac209a260286f3439938757fe50"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDutyHoursException.ts",
+      "sha256": "e02f1768068f838dda7e3cc1350c962b47781abeacf6c940a28d34d68af7e90a"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHighRiskTrip.ts",
+      "sha256": "a13c05069fd74d0bcd97c933e957e9d2387914ea465b64495e79ba43eddf1e9e"
+    },
+    {
+      "path": "sdk/ontology/actions/commitApprovedTrip.ts",
+      "sha256": "0f3b58a61e1cea17f469bb33c1146b11c4b63489648471b2e532ffa4f6c5b231"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeDrivingTrip.ts",
+      "sha256": "e648fd3318d0eec01b7dbd270cbcb78ca1b422346fb0581b48ffb3bb96537ecf"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVehicleInspection.ts",
+      "sha256": "faa9aeac849dc018ab4cb1ef076b9ce79491eb9ebb161e982547dc1ea1677442"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDriverProfile.ts",
+      "sha256": "320c2b9105b443f741c052b80885c8eac67c431d236b0eb935bcba3dd02e6d21"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5d27b540671cf288c204e7c9ffb67cdbc975781521b2400e053390e78d63d3c6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3d28780be1f8fb12182a2a575438ac6f3905e8f491427c060ad9a4ce0984b883"
+    },
+    {
+      "path": "sdk/ontology/objects/ApprovalEscalation.ts",
+      "sha256": "1d4fccb7b472516be7ea708f3d286747b1f93f3d88a9c5975ff10db95a4d2d4d"
+    },
+    {
+      "path": "sdk/ontology/objects/DriverProfile.ts",
+      "sha256": "bd7cc9c2f6853fe1de89df81de9631289f755bdbb795b19e3d3bea6659ced9d5"
+    },
+    {
+      "path": "sdk/ontology/objects/DrivingTrip.ts",
+      "sha256": "fab90a5d37aea04c714647994a8c9908a69a5ecf81a9a26f56923892da04f101"
+    },
+    {
+      "path": "sdk/ontology/objects/DutyHoursRecord.ts",
+      "sha256": "c7102094ee4e4643c14f5a5b6df07033d258b64e3a538ff795755581ffdd9335"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleInspection.ts",
+      "sha256": "0d3c43d06d5f576c4bb8d3e93a8e049431620e270d4d26911162ec4c055e458d"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleTelemetry.ts",
+      "sha256": "d4c330d412b8d8cfe3fab17632ec50273e9370924d9acb86f43b25f15b064120"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
