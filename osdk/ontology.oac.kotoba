@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.carvandrivinggovernor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8322")
+  (:iri-base "https://itonami.cloud/ns/car-van-driving-governor#")
+
+  (class :car-van-driving-governor/DrivingTrip
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/tripId)
+    (:required [:car-van-driving-governor/tripId :car-van-driving-governor/originLocation :car-van-driving-governor/destinationLocation :car-van-driving-governor/plannedDurationMinutes :car-van-driving-governor/riskLevel :car-van-driving-governor/approvalState :car-van-driving-governor/driverId :car-van-driving-governor/telemetryId])
+    (:invariant "hoursWorkedToday + proposedTripDuration <= dailyCeilingHours")
+    (:meaning "Hard invariant enforcing that hours worked today plus proposed trip duration must not exceed the registered daily duty-hours ceiling."))
+
+  (class :car-van-driving-governor/DutyHoursRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/dutyRecordId)
+    (:required [:car-van-driving-governor/dutyRecordId :car-van-driving-governor/driverId :car-van-driving-governor/hoursWorkedToday :car-van-driving-governor/dailyCeilingHours :car-van-driving-governor/exceptionApproved :car-van-driving-governor/lastUpdated])
+    (:invariant "daysSinceLastInspection <= validityWindowDays")
+    (:meaning "Hard invariant enforcing that days since last inspection must not exceed the registered validity window."))
+
+  (class :car-van-driving-governor/VehicleInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/inspectionId)
+    (:required [:car-van-driving-governor/inspectionId :car-van-driving-governor/vehicleId :car-van-driving-governor/inspectionDate :car-van-driving-governor/validityWindowDays :car-van-driving-governor/passed :car-van-driving-governor/notes :car-van-driving-governor/telemetryId])
+    (:invariant "governor.hardwareDispatch == false")
+    (:meaning "Architectural invariant that the governor never dispatches hardware directly; it only gates what the vehicle-telemetry robot may execute."))
+
+  (class :car-van-driving-governor/DriverProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/driverId)
+    (:required [:car-van-driving-governor/driverId :car-van-driving-governor/displayName :car-van-driving-governor/iscoCode :car-van-driving-governor/telemetryLinked :car-van-driving-governor/registeredAt])
+    (:invariant "triggerType in [duty-hours-exception, high-risk-trip] => humanSignOffRequired == true")
+    (:meaning "Mandatory escalation invariant ensuring duty-hours exceptions and high-risk trips always require human sign-off regardless of confidence."))
+
+  (class :car-van-driving-governor/VehicleTelemetry
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/telemetryId)
+    (:required [:car-van-driving-governor/telemetryId :car-van-driving-governor/vehicleId :car-van-driving-governor/currentSpeedKmh :car-van-driving-governor/odometerKm :car-van-driving-governor/lastPing])
+    (:invariant "iscoCode == '8322'")
+    (:meaning "Scope invariant restricting all governed artifacts to the ISCO-08 8322 occupation (Car, Taxi and Van Drivers)."))
+
+  (class :car-van-driving-governor/ApprovalEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:car-van-driving-governor/DomainGovernedArtifact])
+    (:primary-key :car-van-driving-governor/escalationId)
+    (:required [:car-van-driving-governor/escalationId :car-van-driving-governor/triggerType :car-van-driving-governor/confidenceScore :car-van-driving-governor/humanSignOff :car-van-driving-governor/escalatedAt :car-van-driving-governor/tripId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of a human sign-off escalation triggered by duty-hours exceptions or high-risk trip approvals."))
+
+  (relation :car-van-driving-governor/driverTrips
+    (:from :car-van-driving-governor/DriverProfile)
+    (:to :car-van-driving-governor/DrivingTrip)
+    (:foreign-key :car-van-driving-governor/driverId))
+
+  (relation :car-van-driving-governor/vehicleInspections
+    (:from :car-van-driving-governor/VehicleTelemetry)
+    (:to :car-van-driving-governor/VehicleInspection)
+    (:foreign-key :car-van-driving-governor/telemetryId))
+
+  (relation :car-van-driving-governor/tripApprovalEscalations
+    (:from :car-van-driving-governor/DrivingTrip)
+    (:to :car-van-driving-governor/ApprovalEscalation)
+    (:foreign-key :car-van-driving-governor/tripId))
+
+  (relation :car-van-driving-governor/driverDutyHours
+    (:from :car-van-driving-governor/DriverProfile)
+    (:to :car-van-driving-governor/DutyHoursRecord)
+    (:foreign-key :car-van-driving-governor/driverId))
+
+  (relation :car-van-driving-governor/telemetryTrips
+    (:from :car-van-driving-governor/VehicleTelemetry)
+    (:to :car-van-driving-governor/DrivingTrip)
+    (:foreign-key :car-van-driving-governor/telemetryId))
+
+  (action :car-van-driving-governor/intake-driving-trip
+    (:target :car-van-driving-governor/DrivingTrip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new trip record and initiates the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold)."))
+
+  (action :car-van-driving-governor/approve-duty-hours-exception
+    (:target :car-van-driving-governor/DutyHoursRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a duty-hours exception for mandatory human sign-off regardless of confidence score, per the repo's hard invariant."))
+
+  (action :car-van-driving-governor/approve-high-risk-trip
+    (:target :car-van-driving-governor/DrivingTrip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a high-risk trip to human sign-off regardless of confidence, enforcing the governor's non-discretionary gate."))
+
+  (action :car-van-driving-governor/record-vehicle-inspection
+    (:target :car-van-driving-governor/VehicleInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new vehicle inspection result and resets the validity-window counter for the associated vehicle."))
+
+  (action :car-van-driving-governor/register-driver-profile
+    (:target :car-van-driving-governor/DriverProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new driver under ISCO-08 8322 with telemetry linkage and sets the daily duty-hours ceiling."))
+
+  (action :car-van-driving-governor/commit-approved-trip
+    (:target :car-van-driving-governor/DrivingTrip)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off."))
+
+)
