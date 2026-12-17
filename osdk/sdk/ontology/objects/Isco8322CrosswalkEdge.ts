@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DriverProfile } from './DriverProfile.js';
-import type { ApprovalEscalation } from './ApprovalEscalation.js';
-import type { VehicleTelemetry } from './VehicleTelemetry.js';
+import type { Isco8322ConceptNode } from './Isco8322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DrivingTrip {
+export namespace Isco8322CrosswalkEdge {
   export type PropertyKeys =
-    | 'approvalState'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationLocation'
-    | 'driverId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originLocation'
-    | 'plannedDurationMinutes'
-    | 'riskLevel'
-    | 'telemetryId'
-    | 'tripId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly driver: $SingleLinkAccessor<DriverProfile>;
-    readonly escalations: ApprovalEscalation.ObjectSet;
-    readonly telemetrySource: $SingleLinkAccessor<VehicleTelemetry>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8322ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalState'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalState: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,9 @@ export namespace DrivingTrip {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationLocation'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly destinationLocation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DriverId'
-     */
-    readonly driverId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,33 +82,33 @@ export namespace DrivingTrip {
     /**
      *   property status: active
      *
-     *   display name: 'OriginLocation'
+     *   display name: 'MappingRelation'
      */
-    readonly originLocation: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedDurationMinutes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedDurationMinutes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TelemetryId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly telemetryId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TripId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tripId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +124,35 @@ export namespace DrivingTrip {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DrivingTrip, DrivingTrip.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8322CrosswalkEdge, Isco8322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DrivingTrip.Props = keyof DrivingTrip.Props,
-  > = $Osdk.Instance<DrivingTrip, OPTIONS, K>;
+    K extends keyof Isco8322CrosswalkEdge.Props = keyof Isco8322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DrivingTrip.Props = keyof DrivingTrip.Props,
+    K extends keyof Isco8322CrosswalkEdge.Props = keyof Isco8322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DrivingTrip extends $ObjectTypeDefinition {
+export interface Isco8322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DrivingTrip';
-  primaryKeyApiName: 'tripId';
+  apiName: 'Isco8322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DrivingTrip.ObjectSet;
-    props: DrivingTrip.Props;
-    linksType: DrivingTrip.Links;
-    strictProps: DrivingTrip.StrictProps;
-    requiredProps: 'tripId';
-    apiName: 'DrivingTrip';
-    description: 'A single trip record managed through the intake-advise-govern-decide-commit/hold pipeline, carrying duration, risk classification, and approval state.';
-    displayName: 'Driving Trip';
+    objectSet: Isco8322CrosswalkEdge.ObjectSet;
+    props: Isco8322CrosswalkEdge.Props;
+    linksType: Isco8322CrosswalkEdge.Links;
+    strictProps: Isco8322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8322 concepts to external registries.';
+    displayName: 'ISCO-8322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,26 +160,30 @@ export interface DrivingTrip extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      driver: $ObjectMetadata.Link<DriverProfile, false>;
-      escalations: $ObjectMetadata.Link<ApprovalEscalation, true>;
-      telemetrySource: $ObjectMetadata.Link<VehicleTelemetry, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tripId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalState'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalState: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +193,9 @@ export interface DrivingTrip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationLocation'
+       *   display name: 'CrosswalkEdgeId'
        */
-      destinationLocation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DriverId'
-       */
-      driverId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,33 +217,33 @@ export interface DrivingTrip extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginLocation'
+       *   display name: 'MappingRelation'
        */
-      originLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedDurationMinutes'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TelemetryId'
+       *   display name: 'TargetConceptCode'
        */
-      telemetryId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripId'
+       *   display name: 'TargetSchemeCode'
        */
-      tripId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +257,21 @@ export interface DrivingTrip extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DrivingTrip';
+    rid: 'ri.Isco8322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'tripId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DrivingTrip = {
+export const Isco8322CrosswalkEdge = {
   type: 'object',
-  apiName: 'DrivingTrip',
+  apiName: 'Isco8322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tripId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DrivingTrip',
+    rid: 'ri.Isco8322CrosswalkEdge',
   },
-} satisfies DrivingTrip & { internalDoNotUseMetadata: { rid: string } } as DrivingTrip;
+} satisfies Isco8322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8322CrosswalkEdge;

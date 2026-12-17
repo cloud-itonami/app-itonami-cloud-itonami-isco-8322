@@ -1,49 +1,49 @@
 {
   "actionTypes": {
-    "approve-duty-hours-exception": {
-      "apiName": "approve-duty-hours-exception",
-      "description": "Flags a duty-hours exception for mandatory human sign-off regardless of confidence score, per the repo's hard invariant.",
-      "displayName": "Approve Duty-Hours Exception",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISCO-8322 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "DutyHoursRecord",
+          "objectTypeApiName": "Isco8322SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dailyCeilingHours": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DailyCeilingHours",
-          "required": true,
-          "typeClasses": []
-        },
-        "driverId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DriverId",
-          "required": true,
-          "typeClasses": []
-        },
-        "dutyRecordId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DutyRecordId",
           "required": true,
           "typeClasses": []
         },
@@ -54,15 +54,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "exceptionApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ExceptionApproved",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -127,22 +118,49 @@
             }
           }
         },
-        "hoursWorkedToday": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HoursWorkedToday",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "schemeEntryId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastUpdated",
-          "required": false,
+          "displayName": "SchemeEntryId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -164,26 +182,35 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-duty-hours-exception",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "approve-high-risk-trip": {
-      "apiName": "approve-high-risk-trip",
-      "description": "Escalates a high-risk trip to human sign-off regardless of confidence, enforcing the governor's non-discretionary gate.",
-      "displayName": "Approve High-Risk Trip",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISCO-8322.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "DrivingTrip",
+          "objectTypeApiName": "Isco8322CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "approvalState": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovalState",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -196,22 +223,13 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationLocation": {
+        "crosswalkEdgeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DestinationLocation",
+          "displayName": "CrosswalkEdgeId",
           "required": true,
-          "typeClasses": []
-        },
-        "driverId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DriverId",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,49 +303,243 @@
             }
           }
         },
-        "originLocation": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginLocation",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "plannedDurationMinutes": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-crosswalk-edge",
+      "status": "ACTIVE"
+    },
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISCO-8322 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
+      "operations": [
+        {
+          "objectTypeApiName": "Isco8322ConceptNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PlannedDurationMinutes",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "riskLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RiskLevel",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "telemetryId": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TelemetryId",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "tripId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TripId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -349,827 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-high-risk-trip",
-      "status": "ACTIVE"
-    },
-    "commit-approved-trip": {
-      "apiName": "commit-approved-trip",
-      "description": "Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off.",
-      "displayName": "Commit Approved Trip",
-      "operations": [
-        {
-          "objectTypeApiName": "DrivingTrip",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "approvalState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ApprovalState",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "destinationLocation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationLocation",
-          "required": true,
-          "typeClasses": []
-        },
-        "driverId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DriverId",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "originLocation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OriginLocation",
-          "required": true,
-          "typeClasses": []
-        },
-        "plannedDurationMinutes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PlannedDurationMinutes",
-          "required": true,
-          "typeClasses": []
-        },
-        "riskLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RiskLevel",
-          "required": false,
-          "typeClasses": []
-        },
-        "telemetryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TelemetryId",
-          "required": false,
-          "typeClasses": []
-        },
-        "tripId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TripId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.commit-approved-trip",
-      "status": "ACTIVE"
-    },
-    "intake-driving-trip": {
-      "apiName": "intake-driving-trip",
-      "description": "Creates a new trip record and initiates the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold).",
-      "displayName": "Intake Driving Trip",
-      "operations": [
-        {
-          "objectTypeApiName": "DrivingTrip",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "approvalState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ApprovalState",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "destinationLocation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationLocation",
-          "required": true,
-          "typeClasses": []
-        },
-        "driverId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DriverId",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "originLocation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OriginLocation",
-          "required": true,
-          "typeClasses": []
-        },
-        "plannedDurationMinutes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PlannedDurationMinutes",
-          "required": true,
-          "typeClasses": []
-        },
-        "riskLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RiskLevel",
-          "required": false,
-          "typeClasses": []
-        },
-        "telemetryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TelemetryId",
-          "required": false,
-          "typeClasses": []
-        },
-        "tripId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TripId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.intake-driving-trip",
-      "status": "ACTIVE"
-    },
-    "record-vehicle-inspection": {
-      "apiName": "record-vehicle-inspection",
-      "description": "Logs a new vehicle inspection result and resets the validity-window counter for the associated vehicle.",
-      "displayName": "Record Vehicle Inspection",
-      "operations": [
-        {
-          "objectTypeApiName": "VehicleInspection",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "inspectionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "InspectionDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "inspectionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "notes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Notes",
-          "required": false,
-          "typeClasses": []
-        },
-        "passed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Passed",
-          "required": false,
-          "typeClasses": []
-        },
-        "telemetryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TelemetryId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "validityWindowDays": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ValidityWindowDays",
-          "required": true,
-          "typeClasses": []
-        },
-        "vehicleId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VehicleId",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-vehicle-inspection",
-      "status": "ACTIVE"
-    },
-    "register-driver-profile": {
-      "apiName": "register-driver-profile",
-      "description": "Registers a new driver under ISCO-08 8322 with telemetry linkage and sets the daily duty-hours ceiling.",
-      "displayName": "Register Driver Profile",
-      "operations": [
-        {
-          "objectTypeApiName": "DriverProfile",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
-          "required": true,
-          "typeClasses": []
-        },
-        "driverId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DriverId",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "iscoCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IscoCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "telemetryLinked": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TelemetryLinked",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-driver-profile",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "ApprovalEscalation": {
+    "Isco8322ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,35 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "trip",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "trip",
-          "foreignKeyPropertyApiName": "tripId",
-          "linkTypeRid": "ri.DrivingTrip.trip-approval-escalations.ApprovalEscalation",
-          "objectTypeApiName": "DrivingTrip",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco8322SchemeEntry.scheme-to-concept-nodes.Isco8322ConceptNode",
+          "objectTypeApiName": "Isco8322SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isco8322ConceptNode.concept-to-crosswalk-edges.Isco8322CrosswalkEdge",
+          "objectTypeApiName": "Isco8322CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ApprovalEscalation",
+        "apiName": "Isco8322ConceptNode",
         "datasources": [],
-        "description": "Record of a human sign-off escalation triggered by duty-hours exceptions or high-risk trip approvals.",
-        "displayName": "Approval Escalation",
+        "description": "Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.",
+        "displayName": "ISCO-8322 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "escalationId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "confidenceScore": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ApprovalEscalation.confidenceScore",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isco8322ConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco8322ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isco8322ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco8322ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1218,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ApprovalEscalation.createdAt",
+            "rid": "ri.Isco8322ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1230,31 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ApprovalEscalation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "escalatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EscalatedAt",
-            "rid": "ri.ApprovalEscalation.escalatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "escalationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EscalationId",
-            "rid": "ri.ApprovalEscalation.escalationId",
+            "rid": "ri.Isco8322ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1266,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ApprovalEscalation.executionMode",
+            "rid": "ri.Isco8322ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1278,451 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ApprovalEscalation.governanceStatus",
+            "rid": "ri.Isco8322ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "humanSignOff": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HumanSignOff",
-            "rid": "ri.ApprovalEscalation.humanSignOff",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "triggerType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TriggerType",
-            "rid": "ri.ApprovalEscalation.triggerType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tripId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TripId",
-            "rid": "ri.ApprovalEscalation.tripId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ApprovalEscalation.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ApprovalEscalation.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.ApprovalEscalation",
-        "status": "ACTIVE",
-        "titleProperty": "escalationId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "DriverProfile": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "trips",
-          "cardinality": "MANY",
-          "displayName": "trips",
-          "linkTypeRid": "ri.DriverProfile.driver-trips.DrivingTrip",
-          "objectTypeApiName": "DrivingTrip",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dutyHoursRecords",
-          "cardinality": "MANY",
-          "displayName": "dutyHoursRecords",
-          "linkTypeRid": "ri.DriverProfile.driver-duty-hours.DutyHoursRecord",
-          "objectTypeApiName": "DutyHoursRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "DriverProfile",
-        "datasources": [],
-        "description": "Identity and registration record for a driver operating under ISCO-08 8322, including telemetry-linked identity and assigned vehicle.",
-        "displayName": "Driver Profile",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "driverId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.DriverProfile.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.DriverProfile.displayName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "driverId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DriverId",
-            "rid": "ri.DriverProfile.driverId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.DriverProfile.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.DriverProfile.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.DriverProfile.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "iscoCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IscoCode",
-            "rid": "ri.DriverProfile.iscoCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registeredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegisteredAt",
-            "rid": "ri.DriverProfile.registeredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "telemetryLinked": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "TelemetryLinked",
-            "rid": "ri.DriverProfile.telemetryLinked",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.DriverProfile.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.DriverProfile.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.DriverProfile",
-        "status": "ACTIVE",
-        "titleProperty": "driverId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "DrivingTrip": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "driver",
-          "cardinality": "ONE",
-          "displayName": "driver",
-          "foreignKeyPropertyApiName": "driverId",
-          "linkTypeRid": "ri.DriverProfile.driver-trips.DrivingTrip",
-          "objectTypeApiName": "DriverProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "escalations",
-          "cardinality": "MANY",
-          "displayName": "escalations",
-          "linkTypeRid": "ri.DrivingTrip.trip-approval-escalations.ApprovalEscalation",
-          "objectTypeApiName": "ApprovalEscalation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "telemetrySource",
-          "cardinality": "ONE",
-          "displayName": "telemetrySource",
-          "foreignKeyPropertyApiName": "telemetryId",
-          "linkTypeRid": "ri.VehicleTelemetry.telemetry-trips.DrivingTrip",
-          "objectTypeApiName": "VehicleTelemetry",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "DrivingTrip",
-        "datasources": [],
-        "description": "A single trip record managed through the intake-advise-govern-decide-commit/hold pipeline, carrying duration, risk classification, and approval state.",
-        "displayName": "Driving Trip",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "tripId",
-        "properties": {
-          "approvalState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ApprovalState",
-            "rid": "ri.DrivingTrip.approvalState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.DrivingTrip.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "destinationLocation": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DestinationLocation",
-            "rid": "ri.DrivingTrip.destinationLocation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "driverId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DriverId",
-            "rid": "ri.DrivingTrip.driverId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.DrivingTrip.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.DrivingTrip.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.DrivingTrip.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originLocation": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OriginLocation",
-            "rid": "ri.DrivingTrip.originLocation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "plannedDurationMinutes": {
+          "hierarchyDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PlannedDurationMinutes",
-            "rid": "ri.DrivingTrip.plannedDurationMinutes",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isco8322ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskLevel",
-            "rid": "ri.DrivingTrip.riskLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco8322ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "telemetryId": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TelemetryId",
-            "rid": "ri.DrivingTrip.telemetryId",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isco8322ConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tripId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TripId",
-            "rid": "ri.DrivingTrip.tripId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco8322ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco8322ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1734,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DrivingTrip.updatedAt",
+            "rid": "ri.Isco8322ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1746,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DrivingTrip.validationDigest",
+            "rid": "ri.Isco8322ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1754,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DrivingTrip",
+        "rid": "ri.Isco8322ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "tripId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "DutyHoursRecord": {
+    "Isco8322CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1772,71 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "driver",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "driver",
-          "foreignKeyPropertyApiName": "driverId",
-          "linkTypeRid": "ri.DriverProfile.driver-duty-hours.DutyHoursRecord",
-          "objectTypeApiName": "DriverProfile",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isco8322ConceptNode.concept-to-crosswalk-edges.Isco8322CrosswalkEdge",
+          "objectTypeApiName": "Isco8322ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DutyHoursRecord",
+        "apiName": "Isco8322CrosswalkEdge",
         "datasources": [],
-        "description": "Tracks cumulative hours worked by a driver against the registered daily duty-hours ceiling.",
-        "displayName": "Duty Hours Record",
+        "description": "Deterministic typed crosswalk link connecting ISCO-8322 concepts to external registries.",
+        "displayName": "ISCO-8322 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dutyRecordId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco8322CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco8322CrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.DutyHoursRecord.createdAt",
+            "rid": "ri.Isco8322CrosswalkEdge.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dailyCeilingHours": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DailyCeilingHours",
-            "rid": "ri.DutyHoursRecord.dailyCeilingHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "driverId": {
+          "crosswalkEdgeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DriverId",
-            "rid": "ri.DutyHoursRecord.driverId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dutyRecordId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DutyRecordId",
-            "rid": "ri.DutyHoursRecord.dutyRecordId",
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isco8322CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1848,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DutyHoursRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exceptionApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ExceptionApproved",
-            "rid": "ri.DutyHoursRecord.exceptionApproved",
+            "rid": "ri.Isco8322CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1872,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DutyHoursRecord.executionMode",
+            "rid": "ri.Isco8322CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1884,31 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DutyHoursRecord.governanceStatus",
+            "rid": "ri.Isco8322CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hoursWorkedToday": {
+          "mappingRelation": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "HoursWorkedToday",
-            "rid": "ri.DutyHoursRecord.hoursWorkedToday",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isco8322CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.DutyHoursRecord.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco8322CrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco8322CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isco8322CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isco8322CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1920,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DutyHoursRecord.updatedAt",
+            "rid": "ri.Isco8322CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1932,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DutyHoursRecord.validationDigest",
+            "rid": "ri.Isco8322CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1940,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DutyHoursRecord",
+        "rid": "ri.Isco8322CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "dutyRecordId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "VehicleInspection": {
+    "Isco8322Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1958,35 +1118,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "telemetrySource",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "telemetrySource",
-          "foreignKeyPropertyApiName": "telemetryId",
-          "linkTypeRid": "ri.VehicleTelemetry.vehicle-inspections.VehicleInspection",
-          "objectTypeApiName": "VehicleTelemetry",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco8322SchemeEntry.scheme-to-receipts.Isco8322Receipt",
+          "objectTypeApiName": "Isco8322SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "VehicleInspection",
+        "apiName": "Isco8322Receipt",
         "datasources": [],
-        "description": "A vehicle inspection record tracking the date of last inspection and the validity window for roadworthiness.",
-        "displayName": "Vehicle Inspection",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISCO-8322.",
+        "displayName": "ISCO-8322 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "inspectionId",
+        "primaryKey": "receiptId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco8322Receipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.VehicleInspection.createdAt",
+            "rid": "ri.Isco8322Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1998,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.VehicleInspection.egressPermitted",
+            "rid": "ri.Isco8322Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2010,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.VehicleInspection.executionMode",
+            "rid": "ri.Isco8322Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -2022,67 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.VehicleInspection.governanceStatus",
+            "rid": "ri.Isco8322Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "InspectionDate",
-            "rid": "ri.VehicleInspection.inspectionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "inspectionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InspectionId",
-            "rid": "ri.VehicleInspection.inspectionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco8322Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notes": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Notes",
-            "rid": "ri.VehicleInspection.notes",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isco8322Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Passed",
-            "rid": "ri.VehicleInspection.passed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "telemetryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TelemetryId",
-            "rid": "ri.VehicleInspection.telemetryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco8322Receipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Isco8322Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco8322Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isco8322Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -2094,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.VehicleInspection.updatedAt",
+            "rid": "ri.Isco8322Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2106,31 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.VehicleInspection.validationDigest",
+            "rid": "ri.Isco8322Receipt.validationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "validityWindowDays": {
+          "verifiedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "ValidityWindowDays",
-            "rid": "ri.VehicleInspection.validityWindowDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "vehicleId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VehicleId",
-            "rid": "ri.VehicleInspection.vehicleId",
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isco8322Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -2138,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.VehicleInspection",
+        "rid": "ri.Isco8322Receipt",
         "status": "ACTIVE",
-        "titleProperty": "inspectionId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "VehicleTelemetry": {
+    "Isco8322SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2156,54 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "inspections",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "inspections",
-          "linkTypeRid": "ri.VehicleTelemetry.vehicle-inspections.VehicleInspection",
-          "objectTypeApiName": "VehicleInspection",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isco8322SchemeEntry.scheme-to-concept-nodes.Isco8322ConceptNode",
+          "objectTypeApiName": "Isco8322ConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trips",
+          "apiName": "persistenceReceipts",
           "cardinality": "MANY",
-          "displayName": "trips",
-          "linkTypeRid": "ri.VehicleTelemetry.telemetry-trips.DrivingTrip",
-          "objectTypeApiName": "DrivingTrip",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isco8322SchemeEntry.scheme-to-receipts.Isco8322Receipt",
+          "objectTypeApiName": "Isco8322Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco8322-to-repository-anchor.Isco8322SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco8322-to-canonical-parent.Isco8322SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "VehicleTelemetry",
+        "apiName": "Isco8322SchemeEntry",
         "datasources": [],
-        "description": "Telemetry data stream from the vehicle-telemetry robot that the governor gates but never dispatches hardware through.",
-        "displayName": "Vehicle Telemetry",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-8322).",
+        "displayName": "ISCO-8322 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "telemetryId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "createdAt": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.VehicleTelemetry.createdAt",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isco8322SchemeEntry.canonicalParentScheme",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentSpeedKmh": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CurrentSpeedKmh",
-            "rid": "ri.VehicleTelemetry.currentSpeedKmh",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco8322SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isco8322SchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Isco8322SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -2215,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.VehicleTelemetry.egressPermitted",
+            "rid": "ri.Isco8322SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2227,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.VehicleTelemetry.executionMode",
+            "rid": "ri.Isco8322SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2239,43 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.VehicleTelemetry.governanceStatus",
+            "rid": "ri.Isco8322SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastPing": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastPing",
-            "rid": "ri.VehicleTelemetry.lastPing",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "odometerKm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OdometerKm",
-            "rid": "ri.VehicleTelemetry.odometerKm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "telemetryId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TelemetryId",
-            "rid": "ri.VehicleTelemetry.telemetryId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco8322SchemeEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco8322SchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isco8322SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isco8322SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco8322SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2287,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.VehicleTelemetry.updatedAt",
+            "rid": "ri.Isco8322SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2299,19 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.VehicleTelemetry.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "vehicleId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VehicleId",
-            "rid": "ri.VehicleTelemetry.vehicleId",
+            "rid": "ri.Isco8322SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2319,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.VehicleTelemetry",
+        "rid": "ri.Isco8322SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "telemetryId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isco8322GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isco8322GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco8322-to-repository-anchor.Isco8322SchemeEntry",
+          "objectTypeApiName": "Isco8322SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isco8322SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isco8322SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco8322-to-canonical-parent.Isco8322SchemeEntry",
+          "objectTypeApiName": "Isco8322SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsco8322",
-    "description": "Governance ontology for ISCO-08 8322 (Car, Taxi and Van Drivers) covering trip lifecycle, duty-hour compliance, vehicle inspection validity, and human-approval escalation within a langgraph StateGraph",
-    "displayName": "Car & Van Driving Governor Ontology",
+    "description": "ISCO-8322: cloud-itonami-isco-8322",
+    "displayName": "ISCO-8322 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-832-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

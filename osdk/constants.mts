@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8322" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-832-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.carvandrivinggovernor" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8322" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8322" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Car & Van Driving Governor Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governance ontology for ISCO-08 8322 (Car, Taxi and Van Drivers) covering trip lifecycle, duty-hour compliance, vehicle inspection validity, and human-approval escalation within a langgraph StateGraph" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/car-van-driving-governor-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8322 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8322: cloud-itonami-isco-8322" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8322ToRepositoryAnchor",
+    "fromObject": "Isco8322SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8322ToCanonicalParent",
+    "fromObject": "Isco8322SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8322-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "DrivingTrip": "tripId",
-  "DutyHoursRecord": "dutyRecordId",
-  "VehicleInspection": "inspectionId",
-  "DriverProfile": "driverId",
-  "VehicleTelemetry": "telemetryId",
-  "ApprovalEscalation": "escalationId"
+  "Isco8322SchemeEntry": "schemeEntryId",
+  "Isco8322ConceptNode": "conceptNodeId",
+  "Isco8322CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8322Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "intake-driving-trip": {
-    "objectType": "DrivingTrip",
-    "primaryKey": "tripId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8322SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-duty-hours-exception": {
-    "objectType": "DutyHoursRecord",
-    "primaryKey": "dutyRecordId"
+  "register-concept-node": {
+    "objectType": "Isco8322ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-high-risk-trip": {
-    "objectType": "DrivingTrip",
-    "primaryKey": "tripId"
-  },
-  "record-vehicle-inspection": {
-    "objectType": "VehicleInspection",
-    "primaryKey": "inspectionId"
-  },
-  "register-driver-profile": {
-    "objectType": "DriverProfile",
-    "primaryKey": "driverId"
-  },
-  "commit-approved-trip": {
-    "objectType": "DrivingTrip",
-    "primaryKey": "tripId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8322CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

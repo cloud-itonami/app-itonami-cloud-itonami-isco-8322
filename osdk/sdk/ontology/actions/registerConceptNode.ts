@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace commitApprovedTrip {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalState: {
-      displayName: 'ApprovalState';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -22,18 +40,6 @@ export namespace commitApprovedTrip {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    destinationLocation: {
-      displayName: 'DestinationLocation';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    driverId: {
-      displayName: 'DriverId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,34 +59,34 @@ export namespace commitApprovedTrip {
       nullable: false;
       type: 'string';
     };
-    originLocation: {
-      displayName: 'OriginLocation';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    plannedDurationMinutes: {
-      displayName: 'PlannedDurationMinutes';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    riskLevel: {
-      displayName: 'RiskLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    telemetryId: {
-      displayName: 'TelemetryId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    tripId: {
-      displayName: 'TripId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,16 +104,18 @@ export namespace commitApprovedTrip {
   };
 
   /**
-   * Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off.
+   * Deterministically register a ISCO-8322 concept node from the official codebook.
    */
   export interface Params {
-    readonly approvalState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly destinationLocation: ActionParam.PrimitiveType<'string'>;
-
-    readonly driverId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,15 +123,15 @@ export namespace commitApprovedTrip {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originLocation: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly plannedDurationMinutes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly telemetryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tripId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace commitApprovedTrip {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off.
+     * Deterministically register a ISCO-8322 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: commitApprovedTrip.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<commitApprovedTrip.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off.
+ * Deterministically register a ISCO-8322 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approvalState]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationLocation
- * @param {ActionParam.PrimitiveType<"string">} [driverId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} originLocation
- * @param {ActionParam.PrimitiveType<"integer">} plannedDurationMinutes
- * @param {ActionParam.PrimitiveType<"string">} [riskLevel]
- * @param {ActionParam.PrimitiveType<"string">} [telemetryId]
- * @param {ActionParam.PrimitiveType<"string">} tripId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface commitApprovedTrip extends ActionDefinition<commitApprovedTrip.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'commitApprovedTrip';
-    description: 'Transitions a trip from the decide stage to committed state after governor approval and any required human sign-off.';
-    displayName: 'Commit Approved Trip';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-8322 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      DrivingTrip: {
+      Isco8322ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: commitApprovedTrip.ParamsDefinition;
-    rid: 'ri.action.commit-approved-trip';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'commit-approved-trip';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: commitApprovedTrip.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'commitApprovedTrip';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'commit-approved-trip';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const commitApprovedTrip: commitApprovedTrip = {
-  apiName: 'commitApprovedTrip',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'commit-approved-trip',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
