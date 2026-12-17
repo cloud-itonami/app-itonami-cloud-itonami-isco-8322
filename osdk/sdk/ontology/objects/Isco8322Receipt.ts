@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleTelemetry } from './VehicleTelemetry.js';
+import type { Isco8322SchemeEntry } from './Isco8322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VehicleInspection {
+export namespace Isco8322Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionDate'
-    | 'inspectionId'
-    | 'notes'
-    | 'passed'
-    | 'telemetryId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validityWindowDays'
-    | 'vehicleId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly telemetrySource: $SingleLinkAccessor<VehicleTelemetry>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8322SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,33 +70,39 @@ export namespace VehicleInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'RootCid'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TelemetryId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly telemetryId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,47 +118,41 @@ export namespace VehicleInspection {
     /**
      *   property status: active
      *
-     *   display name: 'ValidityWindowDays'
+     *   display name: 'VerifiedAt'
      */
-    readonly validityWindowDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleId'
-     */
-    readonly vehicleId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VehicleInspection, VehicleInspection.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8322Receipt, Isco8322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleInspection.Props = keyof VehicleInspection.Props,
-  > = $Osdk.Instance<VehicleInspection, OPTIONS, K>;
+    K extends keyof Isco8322Receipt.Props = keyof Isco8322Receipt.Props,
+  > = $Osdk.Instance<Isco8322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleInspection.Props = keyof VehicleInspection.Props,
+    K extends keyof Isco8322Receipt.Props = keyof Isco8322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VehicleInspection extends $ObjectTypeDefinition {
+export interface Isco8322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VehicleInspection';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isco8322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VehicleInspection.ObjectSet;
-    props: VehicleInspection.Props;
-    linksType: VehicleInspection.Links;
-    strictProps: VehicleInspection.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'VehicleInspection';
-    description: 'A vehicle inspection record tracking the date of last inspection and the validity window for roadworthiness.';
-    displayName: 'Vehicle Inspection';
+    objectSet: Isco8322Receipt.ObjectSet;
+    props: Isco8322Receipt.Props;
+    linksType: Isco8322Receipt.Links;
+    strictProps: Isco8322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8322.';
+    displayName: 'ISCO-8322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface VehicleInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      telemetrySource: $ObjectMetadata.Link<VehicleTelemetry, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,33 +205,39 @@ export interface VehicleInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'ReceiptId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'RepositoryAnchorId'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'RootCid'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TelemetryId'
+       *   display name: 'SchemeEntryId'
        */
-      telemetryId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,31 +253,25 @@ export interface VehicleInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidityWindowDays'
+       *   display name: 'VerifiedAt'
        */
-      validityWindowDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleId'
-       */
-      vehicleId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.VehicleInspection';
+    rid: 'ri.Isco8322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VehicleInspection = {
+export const Isco8322Receipt = {
   type: 'object',
-  apiName: 'VehicleInspection',
+  apiName: 'Isco8322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VehicleInspection',
+    rid: 'ri.Isco8322Receipt',
   },
-} satisfies VehicleInspection & { internalDoNotUseMetadata: { rid: string } } as VehicleInspection;
+} satisfies Isco8322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8322Receipt;
